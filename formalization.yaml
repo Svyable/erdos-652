@@ -3,10 +3,11 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problem 652, variant first: R(x_1) = 1 is possible"
+  name: "Erdős Problem 652, variants first and product: R(x_1) = 1 is possible; R(p)R(q) >= n/4"
   description: >-
-    Lean 4 formalization of Erdős Problem 652 variant
-    erdos_652.variants.first as stated in
+    Lean 4 formalization of Erdős Problem 652 variants
+    erdos_652.variants.first and erdos_652.variants.product as
+    stated in
     google-deepmind/formal-conjectures
     (FormalConjectures/ErdosProblems/652.lean, main 9c07ad10, fetched
     live 2026-12-12): for every n ≥ 2 there is a set of n points in
@@ -15,17 +16,23 @@ project:
     points (k/n, sqrt(1 - (k/n)^2)), k = 0, …, n - 2, on the unit
     circle; distinct first coordinates give distinct points, each at
     distance 1 from the center, and distinctDistancesFrom erases the
-    center itself. The ℝ² notation (FormalConjecturesForMathlib/
+    center itself. Product: c = 1/4; for distinct p, q the map
+    x -> (dist x p, dist x q, sign of cross product of x - p with
+    q - p) is injective on the other n - 2 points (squared-distance
+    subtraction fixes the inner product, Lagrange identity fixes the
+    squared cross product, sign fixes the cross product), so
+    n - 2 <= 2 R(p) R(q) and R(p), R(q) >= 1 gives n <= 4 R(p) R(q). The ℝ² notation (FormalConjecturesForMathlib/
     Geometry/2d.lean), the definition distinctDistancesFrom
     (FormalConjecturesForMathlib/Geometry/Metric.lean), and the
     theorem statement are copied verbatim from formal-conjectures
     (Apache License 2.0); the proof is original to this package —
-    formal-conjectures states the variant as a sorry with no
-    formal_proof link, and a Palomar registry scan on 2026-12-12
-    found no entry for problem 652. Trivial classical variant — not
-    new mathematics, not a novel resolution. The main statement
-    (alpha k → ∞) and the product, elekes, mathialagan,
-    kth_lower_bound, and order_sqrt variants are not claimed.
+    formal-conjectures states both variants as sorrys with no
+    formal_proof link (checked live 2026-12-12), and a Palomar
+    registry scan on 2026-12-12 found no entry for problem 652.
+    Classical formalization — not new mathematics, not a novel
+    resolution. The main statement (alpha k → ∞) and the elekes,
+    mathialagan, kth_lower_bound, and order_sqrt variants are not
+    claimed.
   authors:
     - "Sven Hardy Benson"
   license: "Apache-2.0 (notation/definition/statement); proof original to this package"
@@ -43,9 +50,9 @@ sources:
     type: "website"
     location: "https://www.erdosproblems.com/652"
     relationship: "formalizes"
-    note: "Variant first: it is trivial that R(x_1) = 1 is possible (center plus points on a circle); n ≥ 2 is required since a singleton determines no distances."
+    note: "Variant first: it is trivial that R(x_1) = 1 is possible (center plus points on a circle); n ≥ 2 is required since a singleton determines no distances. Variant product: R(x_1)R(x_2) >> n, proved here with c = 1/4 by the two-circle fiber bound (at most two points share both distances to p and q, separated by cross-product sign)."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/652.lean"
     relationship: "adapts"
-    note: "Statement, ℝ² notation, and distinctDistancesFrom copied verbatim (Apache-2.0) at main 9c07ad10; the variant is a sorry there with no formal_proof link (checked 2026-12-12)."
+    note: "Statements, ℝ² notation, and distinctDistancesFrom copied verbatim (Apache-2.0) at main 9c07ad10; both variants are sorrys there with no formal_proof link (checked live 2026-12-12)."
