@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — not submitted. Palomar submission is Sven's per-action decision.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 652, variant first: R(x_1) = 1 is possible"
+  description: >-
+    Lean 4 formalization of Erdős Problem 652 variant
+    erdos_652.variants.first as stated in
+    google-deepmind/formal-conjectures
+    (FormalConjectures/ErdosProblems/652.lean, main 9c07ad10, fetched
+    live 2026-12-12): for every n ≥ 2 there is a set of n points in
+    the plane with a point determining exactly one distinct distance
+    to the other points. Proof: the center 0 together with n - 1
+    points (k/n, sqrt(1 - (k/n)^2)), k = 0, …, n - 2, on the unit
+    circle; distinct first coordinates give distinct points, each at
+    distance 1 from the center, and distinctDistancesFrom erases the
+    center itself. The ℝ² notation (FormalConjecturesForMathlib/
+    Geometry/2d.lean), the definition distinctDistancesFrom
+    (FormalConjecturesForMathlib/Geometry/Metric.lean), and the
+    theorem statement are copied verbatim from formal-conjectures
+    (Apache License 2.0); the proof is original to this package —
+    formal-conjectures states the variant as a sorry with no
+    formal_proof link, and a Palomar registry scan on 2026-12-12
+    found no entry for problem 652. Trivial classical variant — not
+    new mathematics, not a novel resolution. The main statement
+    (alpha k → ∞) and the product, elekes, mathialagan,
+    kth_lower_bound, and order_sqrt variants are not claimed.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0 (notation/definition/statement); proof original to this package"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52C10"]
+
+sources:
+  - title: "Erdős Problem 652"
+    authors: ["Erdős Problems (erdosproblems.com)"]
+    id: "EP652"
+    type: "website"
+    location: "https://www.erdosproblems.com/652"
+    relationship: "formalizes"
+    note: "Variant first: it is trivial that R(x_1) = 1 is possible (center plus points on a circle); n ≥ 2 is required since a singleton determines no distances."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/652.lean"
+    relationship: "adapts"
+    note: "Statement, ℝ² notation, and distinctDistancesFrom copied verbatim (Apache-2.0) at main 9c07ad10; the variant is a sorry there with no formal_proof link (checked 2026-12-12)."
