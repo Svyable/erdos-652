@@ -3,16 +3,20 @@
 
 Positive controls: Challenge.lean and Solution.lean carry the identical
 `distinctDistancesFrom` definition body and the identical theorem
-signature for erdos_652.variants.first; Solution.lean has no sorry /
+signatures for erdos_652.variants.first and
+erdos_652.variants.product; Solution.lean has no sorry /
 native_decide / extra axiom declarations.
 Negative (falsifier) controls: the checker must reject a mutated
 conclusion (= 1 becomes = 2), a mutated boundary hypothesis
 (2 ≤ n becomes 1 ≤ n — the n = 2 boundary case, center plus one
 point, is the smallest legal input; n = 1 would give 0 distances),
-a mutated definition body, and an injected sorry — verified by
+a mutated definition body, a dropped `p ≠ q` hypothesis (false
+without it: center point, p = q, R = 1, c·n ≤ 1 for all n), a
+weakened product bound, and an injected sorry — verified by
 self-test below, so a checker that cannot fail is not shipped.
-Boundary control: the exact statement requires 2 ≤ n and concludes
-distinctDistancesFrom points point = 1.
+Boundary control: the exact statements require 2 ≤ n / p ≠ q and
+conclude distinctDistancesFrom points point = 1 /
+c * points.card ≤ R(p) * R(q) with 0 < c.
 """
 import re
 import sys
@@ -25,6 +29,13 @@ THEOREM_SIG = (
     "theorem erdos_652.variants.first (n : ℕ) (hn : 2 ≤ n) : "
     "∃ points : Finset ℝ², points.card = n ∧ "
     "∃ point ∈ points, distinctDistancesFrom points point = 1"
+)
+PRODUCT_SIG = (
+    "theorem erdos_652.variants.product : "
+    "∃ c : ℝ, 0 < c ∧ ∀ points : Finset ℝ², "
+    "∀ p ∈ points, ∀ q ∈ points, p ≠ q → "
+    "c * points.card ≤ "
+    "(distinctDistancesFrom points p : ℝ) * distinctDistancesFrom points q"
 )
 
 
@@ -52,6 +63,8 @@ def check(challenge: str, solution: str) -> list[str]:
     for label, text in [("Challenge", challenge), ("Solution", solution)]:
         if THEOREM_SIG not in normalize(text):
             errors.append(f"{label}: exact signature '{THEOREM_SIG}' missing")
+        if PRODUCT_SIG not in normalize(text):
+            errors.append(f"{label}: exact signature '{PRODUCT_SIG}' missing")
     code = re.sub(r"/-.*?-/", "", solution, flags=re.S)
     code = re.sub(r"--.*", "", code)
     for bad in ["sorry", "native_decide", "axiom "]:
@@ -82,6 +95,10 @@ def main() -> int:
          solution.replace("(hn : 2 ≤ n)", "(hn : 1 ≤ n)")),
         ("mutated definition body",
          solution.replace("dist x pt", "dist pt x")),
+        ("dropped p ≠ q",
+         solution.replace("p ≠ q →", "True →")),
+        ("weakened product bound",
+         solution.replace("c * points.card ≤", "c * points.card ≤ 2 *")),
         ("injected sorry",
          solution + "\ntheorem bogus : True := by sorry\n"),
     ]
@@ -92,7 +109,7 @@ def main() -> int:
         if not check(challenge, mut):
             print(f"FAIL: falsifier control — {label} accepted")
             return 1
-    print("OK: falsifier controls reject =2 / 1 ≤ n / mutated def / sorry")
+    print("OK: falsifier controls reject =2 / 1 ≤ n / mutated def / dropped p≠q / weakened bound / sorry")
     return 0
 
 
